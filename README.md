@@ -1,6 +1,8 @@
 # Shun Logger
 
-[Shun Logger](https://shun-logger-summary.wisefjord32.chatgpt.site) tổng hợp dữ liệu nhiệt độ và độ ẩm của nhiều logger thành một file Excel. Trang trực tuyến dành riêng cho chủ sở hữu.
+[Mở Shun Logger trên GitHub Pages](https://shunkzm0622.github.io/ShunLogger/) để tổng hợp dữ liệu nhiệt độ và độ ẩm của nhiều logger thành một file Excel.
+
+**Audit trail trên GitHub Pages được chia sẻ công khai.** Mọi người có thể xem tên file đầu ra, số logger, số bản ghi, thời điểm, thời lượng và kết quả. Hãy đặt tên file phù hợp trước khi xuất. Trình duyệt xử lý file gốc và giá trị đo trên thiết bị.
 
 ## Sử dụng
 
@@ -31,7 +33,13 @@ npm run build
 
 Mã giao diện và bộ đọc dữ liệu nằm trong `dist/`. Lệnh build đóng gói giao diện cùng `server.mjs` vào `dist/server/index.js`. Thư mục `drizzle/` chứa các migration tạo bảng. Sao chép mã lên GitHub không tự cập nhật bản web đang chạy.
 
-## Quyền riêng tư
+## GitHub Pages
+
+GitHub Pages phục vụ `index.html` ở thư mục gốc và tải tài nguyên từ `dist/`. Sau khi sửa `dist/index.html`, chạy `node pages-index.mjs` để đồng bộ trang gốc. Chạy `node test-pages.mjs` để kiểm tra ứng dụng và API.
+
+Nhật ký chung dùng Worker trong `pages-api/worker.mjs`, bảng D1 trong `pages-api/schema.sql`, binding cơ sở dữ liệu `DB` và giới hạn tần suất `LIMIT`. API chỉ thêm bản ghi mới và đọc lịch sử. Nhật ký do trình duyệt báo cáo, không xác minh danh tính người xuất. Không dùng nhật ký chung để chứng minh ai đã thực hiện thao tác.
+
+## Bản riêng trên ChatGPT Sites
 
 File nguồn và giá trị đo được xử lý trong trình duyệt. Audit trail lưu tên file đầu ra, mã tài khoản, số logger, số bản ghi, thời điểm, thời lượng, trạng thái và cờ dữ liệu mẫu. Repo không kèm cơ sở dữ liệu, file đo hay giá trị bí mật.
 

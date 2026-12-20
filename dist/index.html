@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f6f8fc">
 <meta name="description" content="Ghép dữ liệu nhiệt độ và độ ẩm từ nhiều logger thành một file Excel ngay trong trình duyệt.">
 <title>Shun Logger · Tổng hợp dữ liệu</title>
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css"><script src="audit.js?v=3" defer></script><script src="app.js?v=3" defer></script>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css?v=4"><script src="audit.js?v=4" defer></script><script src="app.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -38,6 +38,7 @@
 <h2><svg><use href="icons.svg#settings-2"/></svg>Thiết lập đầu ra</h2>
 <label for="filename">Tên file Excel</label>
 <div class="field"><input id="filename" value="Logger_Summary" maxlength="180" autocomplete="off" spellcheck="false"><span>.xlsx</span></div>
+<p id="publicHint" hidden>Tên file sẽ hiển thị công khai trong Audit trail.</p>
 <div class="row saveLabel"><span id="saveLabel">Nơi lưu</span><button class="link" id="resetPlace" hidden>Mặc định</button></div>
 <button class="field" id="place" aria-labelledby="saveLabel dest"><svg><use href="icons.svg#folder"/></svg><span id="dest">Thư mục tải xuống</span><span id="switch">Thay đổi</span></button>
 <button class="primary" id="export" disabled><svg><use href="icons.svg#download"/></svg><span>Tổng hợp & tải Excel</span></button>

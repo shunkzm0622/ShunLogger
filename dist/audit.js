@@ -1,6 +1,18 @@
 'use strict';
 const Audit=(()=>{
   const el=id=>document.getElementById(id);
+  const shared=location.hostname==='shunkzm0622.github.io'||!!document.querySelector('meta[name="shun-host"][content="pages"]');
+  const endpoint=shared?'https://shun-logger-pages-audit.ngoquytai.workers.dev/api/audit':'/api/audit';
+  if(shared){
+    el('publicHint').hidden=false;
+    el('filename').setAttribute('aria-describedby','publicHint');
+    const badge=document.querySelector('.auditIntro span');
+    badge.lastChild.textContent='Mọi người';
+    badge.querySelector('use').setAttribute('href','icons.svg#history');
+    document.querySelector('footer').lastChild.textContent='File và giá trị đo được xử lý trên thiết bị. Mọi người đều có thể xem nhật ký xuất.';
+    document.querySelector('.auditNote').textContent='Giờ Việt Nam (UTC+7). Lịch sử chung hiển thị các lần tổng hợp đã đồng bộ, kể cả khi hủy hoặc gặp lỗi.';
+    document.querySelector('#guide p:last-of-type').textContent='Mọi người có thể xem tên file Excel đầu ra, số logger, số bản ghi, thời điểm, thời lượng và kết quả. Hãy đổi tên file trước khi xuất nếu tên có thông tin riêng tư. File gốc, đường dẫn và giá trị đo không được tải lên.';
+  }
   const modal=el('audit'), state=el('historyState'), list=el('history');
   const labels={saved:'Đã lưu',generated:'Đã tạo file',failed:'Lỗi',cancelled:'Đã hủy'};
   const dateOptions={timeZone:'Asia/Ho_Chi_Minh'};
@@ -9,9 +21,9 @@ const Audit=(()=>{
   let active=null,cursor=null,token=0;
   const pending=new Map();
   async function request(path,payload){
-    const options={cache:'no-store',credentials:'same-origin',redirect:'error',headers:{'X-Shun-Audit':'1'},signal:AbortSignal.timeout(15000)};
+    const options={cache:'no-store',credentials:shared?'omit':'same-origin',redirect:'error',headers:{'X-Shun-Audit':'1'},signal:AbortSignal.timeout(15000)};
     if(payload)Object.assign(options,{keepalive:true,method:'POST',body:JSON.stringify(payload),headers:{...options.headers,'Content-Type':'application/json'}});
-    const r=await fetch('/api/audit'+path,options);
+    const r=await fetch(endpoint+path,options);
     if(!r.ok)throw Error(String(r.status));
     return r.json();
   }
@@ -24,13 +36,20 @@ const Audit=(()=>{
     if(run.sending)return;
     run.sending=true;
     try{
-      if(!run.started){
-        await request('',run.start);
-        run.started=true;
-      }
-      if(run.finish){
-        await request('',run.finish);
-        pending.delete(run.start.id);
+      if(shared){
+        const {output,loggers,readings,demo,id}=run.start;
+        const {status,elapsed}=run.finish;
+        await request('',{output,loggers,readings,demo,id,status,elapsed});
+        pending.delete(id);
+      }else{
+        if(!run.started){
+          await request('',run.start);
+          run.started=true;
+        }
+        if(run.finish){
+          await request('',run.finish);
+          pending.delete(run.start.id);
+        }
       }
       run.failed=false;
       if(modal.open)load();
@@ -41,7 +60,7 @@ const Audit=(()=>{
     const id=crypto.randomUUID();
     active={start:{...meta,id,action:'start'},time:performance.now()};
     pending.set(id,active);
-    sync(active);
+    if(!shared)sync(active);
   }
   function finish(status){
     const run=active;active=null;

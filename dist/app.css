@@ -145,3 +145,9 @@ footer{align-items:flex-start;font-size:.79rem}footer svg{margin-top:2px}}
 .auditFoot{padding:13px 14px 18px}
 .auditGrid{padding:12px;gap:8px;font-size:.85rem}
 }
+
+#publicHint{font-size:.8rem;line-height:1.45;color:#53647f;margin:7px 0 0}
+#publicHint:not([hidden])+.saveLabel{margin-top:12px}
+.settings:has(#publicHint:not([hidden])){padding-top:21px;padding-bottom:21px}
+.settings:has(#publicHint:not([hidden])) label{margin-top:16px}
+.settings:has(#publicHint:not([hidden])) #export{margin-top:18px}

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS public_exports (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id TEXT NOT NULL UNIQUE,
+  started INTEGER NOT NULL,
+  output TEXT NOT NULL,
+  loggers INTEGER NOT NULL,
+  readings INTEGER NOT NULL,
+  elapsed INTEGER,
+  status TEXT,
+  demo INTEGER NOT NULL
+);

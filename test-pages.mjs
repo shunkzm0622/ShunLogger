@@ -1,0 +1,31 @@
+import {DatabaseSync} from 'node:sqlite';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import publicAPI from './pages-api/worker.mjs';
+const db=new DatabaseSync(':memory:');
+db.exec(fs.readFileSync('pages-api/schema.sql','utf8'));
+const env={DB:{prepare:sql=>({bind:(...args)=>({run:()=>db.prepare(sql).run(...args),all:()=>({results:db.prepare(sql).all(...args)})})})},LIMIT:{limit:async()=>({success:true})}};
+const origin='https://shunkzm0622.github.io';
+const headers={'Origin':origin,'X-Shun-Audit':'1','Content-Type':'application/json'};
+const run={id:crypto.randomUUID(),loggers:2,readings:578,elapsed:160,output:'Dữ liệu thử.xlsx',demo:true,status:'generated'};
+const call=(method,body,override={},query='')=>publicAPI.fetch(new Request('https://example.test/api/audit'+query,{method,headers:{...headers,...(body?{'Content-Length':String(Buffer.byteLength(JSON.stringify(body)))}:{}),...override},body:body?JSON.stringify(body):undefined}),env);
+assert.equal((await call('OPTIONS')).status,204);
+assert.equal((await call('GET')).headers.get('Access-Control-Allow-Origin'),origin);
+assert.equal((await call('POST',run,{Origin:'https://invalid.test'})).status,403);
+assert.equal((await call('POST',{...run,owner:'user'})).status,400);
+assert.equal((await call('POST',{...run,output:'C:/test.xlsx'})).status,400);
+assert.equal((await call('POST',run)).status,200);
+assert.equal((await call('POST',{...run,output:'second.xlsx'})).status,200);
+let rows=(await (await call('GET')).json()).rows;
+assert.equal(rows.length,1);assert.equal(rows[0].output,run.output);
+assert.deepEqual(Object.keys(rows[0]).sort(),['demo','elapsed','loggers','output','readings','seq','started','status']);
+for(const method of ['PUT','PATCH','DELETE'])assert.equal((await call(method)).status,405);
+for(let i=0;i<26;i++)await call('POST',{...run,id:crypto.randomUUID()});
+const {rows:one,next}=await (await call('GET')).json();assert.equal(one.length,25);
+assert.equal((await (await call('GET',null,{},'?before='+next)).json()).rows.length,2);
+const html=fs.readFileSync('index.html','utf8');
+assert.equal(html.replace('<base href="./dist/">\n<meta name="shun-host" content="pages">\n',''),fs.readFileSync('dist/index.html','utf8'));
+for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+ if(ref!=='./dist/')assert.ok(fs.existsSync('dist/'+ref.split(/[?#]/)[0]),ref);
+}
+console.log('PASS: Pages UI parity, asset paths, isolated public history, CORS, deduplication, pagination, read/append permissions');
