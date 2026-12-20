@@ -1,0 +1,22 @@
+node_modules/
+
+dist/server/
+dist/.openai/
+.local/
+
+# Local configuration, audit database and raw logger exports
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+*.sqlite*
+*.db
+*.db-*
+*.xls
+*.xlsx
+*.csv
+*.log
+*.pem
+*.key
+.DS_Store

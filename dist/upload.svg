@@ -1,0 +1,10 @@
+<svg width="200" height="126" viewBox="0 0 200 126" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="sh" x="-60%" y="-50%" width="220%" height="220%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#274a9b" flood-opacity=".14"/></filter>
+<linearGradient id="light" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#f1f6ff"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#548bff"/><stop offset="1" stop-color="#2055ec"/></linearGradient>
+</defs>
+<g stroke="#8fb3ff" stroke-linecap="round" stroke-width="2.3"><path d="M19 63h9m-4.5-4.5v9m133-54h7m-3.5-3.5v7"/><path d="M173 77l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#8fb3ff" stroke="none"/><circle cx="61" cy="13" r="2" fill="#b2ccff" stroke="none"/></g>
+<g transform="rotate(-14 78 64)" filter="url(#sh)"><rect x="48" y="24" rx="8" width="60" height="73" fill="url(#light)" stroke="#bdcff4"/><path d="M60 60h37m-37 9h37m-37 9h37" stroke="#b7cbf0" stroke-width="3.5" stroke-linecap="round"/><rect x="41" y="33" width="42" height="20" rx="4" fill="#467bfa"/><text x="62" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" fill="white">CSV</text></g>
+<g transform="rotate(11 119 54)" filter="url(#sh)"><path d="M94 14h35l18 18v52a8 8 0 0 1-8 8H94a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" fill="white" stroke="#b1d8d1"/><path d="M129 14v12a6 6 0 0 0 6 6h12" fill="#c8efdf"/><rect x="96" y="49" width="41" height="30" rx="2" fill="#e6f8ee"/><path d="M96 49h41v30H96zM96 59h41M96 69h41m-28-30v40m14-30v30" fill="none" stroke="#78cfac" stroke-width="1.5"/><rect x="80" y="23" width="45" height="20" rx="4" fill="#10965e"/><text x="102.5" y="37" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="white">XLSX</text></g>
+<g filter="url(#sh)"><circle cx="100" cy="90" r="22" fill="url(#blue)" stroke="white" stroke-width="3.5"/><path d="M100 100V80m-8 8 8-8 8 8" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></g></svg>

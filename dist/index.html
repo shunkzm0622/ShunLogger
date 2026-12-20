@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="Ghép dữ liệu nhiệt độ và độ ẩm từ nhiều logger thành một file Excel ngay trong trình duyệt.">
+<title>Shun Logger · Tổng hợp dữ liệu</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css"><script src="audit.js?v=3" defer></script><script src="app.js?v=3" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><img src="logo.svg" width="37" height="37" alt="">Shun Logger</div>
+<div class="spacer"></div>
+<div class="private"><svg><use href="icons.svg#shield-check"/></svg>Xử lý trên thiết bị</div>
+<button class="plain" id="openAudit" aria-haspopup="dialog"><svg><use href="icons.svg#history"/></svg>Audit trail</button>
+<button id="help" class="plain"><svg><use href="icons.svg#circle-help"/></svg>Hướng dẫn</button>
+</div></header>
+<main class="wrap">
+<div class="heading">
+<div><h1>Tổng hợp dữ liệu logger</h1><p>Gộp dữ liệu nhiệt độ và độ ẩm từ LogTag, Testo vào một file Excel.</p></div>
+<button id="sample" class="secondary"><svg><use href="icons.svg#flask-conical"/></svg>Thử dữ liệu mẫu</button>
+</div>
+<div class="layout">
+<section id="inputPanel">
+<div class="drop" id="drop">
+<img src="upload.svg" width="180" height="113" alt="" draggable="false">
+<h2>Kéo thả file vào đây</h2>
+<p>Hỗ trợ nhiều file .csv, .xls và .xlsx cùng lúc</p>
+<div class="actions">
+<button id="choose" class="primary"><svg><use href="icons.svg#files"/></svg>Chọn file</button>
+<button id="pickFolder" class="secondary"><svg><use href="icons.svg#folder-open"/></svg>Chọn thư mục</button>
+</div>
+<input type="file" hidden multiple accept=".csv,.xls,.xlsx" id="files">
+<input type="file" hidden multiple webkitdirectory id="folder">
+</div>
+</section>
+<section class="settings">
+<h2><svg><use href="icons.svg#settings-2"/></svg>Thiết lập đầu ra</h2>
+<label for="filename">Tên file Excel</label>
+<div class="field"><input id="filename" value="Logger_Summary" maxlength="180" autocomplete="off" spellcheck="false"><span>.xlsx</span></div>
+<div class="row saveLabel"><span id="saveLabel">Nơi lưu</span><button class="link" id="resetPlace" hidden>Mặc định</button></div>
+<button class="field" id="place" aria-labelledby="saveLabel dest"><svg><use href="icons.svg#folder"/></svg><span id="dest">Thư mục tải xuống</span><span id="switch">Thay đổi</span></button>
+<button class="primary" id="export" disabled><svg><use href="icons.svg#download"/></svg><span>Tổng hợp & tải Excel</span></button>
+</section>
+</div>
+<div id="auditAlert" role="alert" hidden><span id="auditWarning"></span><button id="auditRetry" class="link">Thử lại</button></div>
+<div id="notice" role="status" hidden></div>
+<section class="list">
+<div class="row bar"><h2><svg><use href="icons.svg#files"/></svg>Danh sách file <span id="count">0</span></h2><div class="spacer"></div><span id="total"></span><button id="clear" class="plain" disabled><svg><use href="icons.svg#trash-2"/></svg>Xóa tất cả</button></div>
+<div id="empty"><svg><use href="icons.svg#inbox"/></svg><strong>Chưa có file nào</strong><p>Các file bạn chọn sẽ hiển thị tại đây.</p></div>
+<div id="items"></div>
+</section>
+<footer><svg><use href="icons.svg#lock-keyhole"/></svg>File và giá trị đo được xử lý trên thiết bị. Chỉ tài khoản của bạn xem được lịch sử xuất.</footer>
+</main>
+<dialog id="audit" aria-labelledby="auditTitle">
+<div class="auditTop row"><h2 id="auditTitle"><svg><use href="icons.svg#history"/></svg>Audit trail</h2><div class="spacer"></div>
+<button class="plain" id="reloadAudit" title="Làm mới" aria-label="Làm mới lịch sử"><svg><use href="icons.svg#refresh-cw"/></svg></button>
+<button class="plain" id="closeAudit" aria-label="Đóng lịch sử"><svg><use href="icons.svg#x"/></svg></button></div>
+<div class="auditIntro"><strong>Lịch sử tổng hợp</strong><span><svg><use href="icons.svg#lock-keyhole"/></svg>Chỉ mình tôi</span></div>
+<p class="auditNote">Giờ Việt Nam (UTC+7). Mỗi lần bấm tổng hợp được ghi riêng, kể cả khi hủy hoặc gặp lỗi.</p>
+<div class="historyTable">
+<div id="auditLabels" class="auditGrid" hidden><span>Thời điểm</span><span>File đầu ra</span><span>Logger</span><span>Bản ghi</span><span>Thời lượng</span><span>Kết quả</span></div>
+<div id="history"></div>
+<div id="historyState" role="status"></div>
+</div>
+<button id="moreHistory" class="secondary" hidden>Xem thêm</button>
+<div class="auditFoot">“Đã tạo file” nghĩa là trình duyệt đã nhận yêu cầu tải xuống. “Đã lưu” nghĩa là file đã được ghi vào thư mục đã chọn.</div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="row"><h2 id="guideTitle">Hướng dẫn sử dụng</h2><button aria-label="Đóng" class="plain" id="close"><svg><use href="icons.svg#x"/></svg></button></div>
+<h3>Chọn dữ liệu</h3><p>Chọn nhiều file hoặc kéo thả vào vùng nhập. Với thư mục, ứng dụng chỉ đọc file trực tiếp bên trong. Mỗi tên file là một mã logger riêng. Hãy bỏ file tổng hợp cũ trước khi xuất.</p>
+<h3>Kiểm tra kết quả đọc</h3><p>LogTag dùng CSV. Testo dùng trang tính đầu tiên của XLS hoặc XLSX. Với ngày dạng chữ, ứng dụng nhận diện ngày/tháng hoặc tháng/ngày theo từng file và ưu tiên ngày/tháng nếu chưa thể phân biệt.</p>
+<p>Ứng dụng đưa giây về 00 và giữ giá trị cuối cùng của từng logger trong cùng phút. Sheet Temp chứa nhiệt độ. Sheet Humid chỉ xuất hiện khi có độ ẩm.</p>
+<h3>Lưu Excel</h3><p>Chọn thư mục A làm đầu vào và thư mục B làm nơi lưu để tạo B/A.xlsx. Nếu chọn các file rời, hãy nhập tên bạn muốn. Khi trình duyệt không cho chọn thư mục đích, file sẽ được tải xuống theo cài đặt của trình duyệt.</p>
+<h3>Audit trail</h3><p>Nhật ký riêng lưu tên file đầu ra, số logger, số bản ghi, thời gian thực hiện và kết quả. Dữ liệu mẫu được đánh dấu riêng. Nếu đóng trang khi đang xuất, nhật ký có thể hiển thị “Chưa có kết quả”. File nguồn và giá trị đo không được tải lên.</p>
+</dialog>
+</body></html>

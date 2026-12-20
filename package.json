@@ -1,0 +1,19 @@
+{
+  "name": "shun-logger",
+  "private": true,
+  "dependencies": {
+    "@e965/xlsx": "0.20.3",
+    "fflate": "0.8.2",
+    "lucide-static": "0.468.0",
+    "@fontsource/be-vietnam-pro": "latest"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node preview.mjs"
+  },
+  "devDependencies": {
+    "drizzle-orm": "0.45.2",
+    "drizzle-kit": "0.31.10"
+  }
+}
